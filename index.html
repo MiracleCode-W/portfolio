@@ -1,0 +1,682 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="吴康康 · Android 架构师作品集。8 年 Android 开发经验，主导 34 模块组件化架构、Gradle 工程化、IoT 设备接入、弱网离线同步、无人机地面站和小程序跨端交付。" />
+  <meta name="theme-color" content="#0c1424" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="吴康康 · Android 架构师作品集" />
+  <meta property="og:description" content="34 模块组件化 / 自研 Gradle 工具链 / IoT 设备接入 / 离线同步 / 无人机地面站 / 小程序跨端交付。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>吴康康 · Android 架构师作品集 · 智慧巡护 / IoT / 离线同步</title>
+  <style>
+    :root {
+      --bg: oklch(13% 0.025 250);
+      --surface: oklch(18% 0.032 250);
+      --surface-2: oklch(22% 0.035 250);
+      --fg: oklch(94% 0.018 245);
+      --muted: oklch(70% 0.035 250);
+      --border: oklch(32% 0.045 250);
+      --accent: oklch(74% 0.14 225);
+      --success: oklch(72% 0.16 150);
+      --warn: oklch(76% 0.16 72);
+      --danger: oklch(65% 0.18 28);
+      --code: oklch(24% 0.04 248);
+      --font-display: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+      --font-body: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: radial-gradient(circle at 72% 0%, color-mix(in oklch, var(--accent), transparent 82%), transparent 32rem),
+        linear-gradient(180deg, var(--bg), oklch(10% 0.02 250) 62%, var(--bg));
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1220px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid color-mix(in oklch, var(--border), transparent 24%);
+      background: color-mix(in oklch, var(--bg), transparent 12%);
+      backdrop-filter: blur(18px);
+    }
+    .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: 0.01em; }
+    .mark {
+      width: 34px; height: 34px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--surface), var(--code));
+      display: grid; place-items: center; color: var(--accent);
+      font: 700 13px/1 var(--font-mono); border-radius: 8px;
+    }
+    .navlinks { display: flex; align-items: center; gap: 22px; color: var(--muted); font-size: 14px; }
+    .navlinks a { transition: color .18s ease; }
+    .navlinks a:hover, .navlinks a.active { color: var(--fg); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      min-height: 44px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); color: var(--fg); padding: 10px 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      white-space: nowrap; font-weight: 560; letter-spacing: 0.02em;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: color-mix(in oklch, var(--accent), var(--border) 40%); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: color-mix(in oklch, var(--accent), var(--border) 30%); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .btn.primary { background: var(--accent); color: oklch(12% 0.025 250); border-color: transparent; }
+    .menu-btn { display: none; width: 44px; padding: 0; }
+    .icon { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    main { overflow: clip; }
+    section { scroll-margin-top: 92px; }
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
+      align-items: center; gap: 46px; padding: 76px 0 46px;
+    }
+    .eyebrow {
+      color: var(--accent); font-family: var(--font-mono); font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.015em; }
+    h1 { max-width: 13ch; font-size: clamp(44px, 6vw, 76px); line-height: 1.04; }
+    h2 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.12; }
+    h3 { font-size: 20px; line-height: 1.25; }
+    .lead { max-width: 68ch; color: var(--muted); font-size: 18px; margin: 24px 0 0; }
+    .hero-copy { display: grid; gap: 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      border: 1px solid color-mix(in oklch, var(--border), transparent 18%);
+      background: color-mix(in oklch, var(--code), transparent 10%);
+      color: color-mix(in oklch, var(--fg), var(--muted) 24%);
+      border-radius: 999px; padding: 7px 10px; font: 12px/1 var(--font-mono);
+      transition: border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .tag:hover { color: var(--fg); border-color: var(--accent); transform: translateY(-1px); }
+    .console {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, color-mix(in oklch, var(--surface), transparent 4%), color-mix(in oklch, var(--code), transparent 8%));
+      border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.25);
+    }
+    .console-head {
+      height: 52px; border-bottom: 1px solid var(--border); display: flex;
+      align-items: center; justify-content: space-between; padding: 0 16px;
+      color: var(--muted); font: 12px/1 var(--font-mono); letter-spacing: 0.07em; text-transform: uppercase;
+    }
+    .lights { display: flex; gap: 7px; }
+    .light { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+    .light:nth-child(1) { background: var(--danger); }
+    .light:nth-child(2) { background: var(--warn); }
+    .light:nth-child(3) { background: var(--success); }
+    .console-body { padding: 22px; display: grid; gap: 18px; }
+    .status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .status {
+      border: 1px solid color-mix(in oklch, var(--border), transparent 20%);
+      background: color-mix(in oklch, var(--surface), transparent 18%);
+      border-radius: 10px; padding: 14px;
+    }
+    .status span { display: block; color: var(--muted); font-size: 12px; }
+    .status strong { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 15px; color: var(--fg); }
+    .stack-map { display: grid; gap: 10px; }
+    .layer {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center;
+      background: color-mix(in oklch, var(--bg), transparent 42%);
+    }
+    .layer b { color: var(--fg); font-size: 13px; }
+    .layer div:last-child { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { border-radius: 6px; padding: 5px 7px; background: var(--code); color: var(--muted); font: 12px/1 var(--font-mono); white-space: nowrap; }
+    .metrics { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 88px; }
+    .metric { border-top: 1px solid var(--border); padding: 18px 6px 0; }
+    .metric strong { display: block; font: 600 clamp(34px, 2.6vw, 44px)/1 var(--font-mono); letter-spacing: -0.02em; color: var(--fg); }
+    .metric span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .section-head { display: flex; justify-content: space-between; gap: 28px; align-items: end; margin-bottom: 28px; }
+    .section-head p { max-width: 56ch; margin: 0; color: var(--muted); }
+    .section-kicker { color: var(--accent); font: 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+    .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 92px; }
+    .panel {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: color-mix(in oklch, var(--surface), transparent 8%);
+      padding: 22px;
+    }
+    .panel-head { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .panel-icon {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 9px; color: var(--accent);
+      background: var(--code); flex: 0 0 auto;
+    }
+    .panel p { margin: 0 0 16px; color: var(--muted); }
+    .projects { display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px; margin-bottom: 92px; }
+    .project {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: color-mix(in oklch, var(--surface), transparent 8%);
+      padding: 20px; transition: border-color .18s ease, transform .18s ease, background .18s ease;
+    }
+    .project:hover { transform: translateY(-2px); border-color: color-mix(in oklch, var(--accent), var(--border) 35%); background: color-mix(in oklch, var(--surface-2), transparent 0%); }
+    .project.featured { min-height: 560px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; position: relative; }
+    .project.featured .badge {
+      position: absolute; top: 18px; right: 18px;
+      border: 1px solid color-mix(in oklch, var(--accent), var(--border) 30%);
+      background: color-mix(in oklch, var(--accent), transparent 88%);
+      color: color-mix(in oklch, var(--accent), var(--fg) 25%);
+      border-radius: 999px; padding: 4px 10px;
+      font: 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .project-meta { color: var(--muted); font: 12px/1.4 var(--font-mono); margin: 8px 0 14px; }
+    .project p { color: var(--muted); margin: 0 0 14px; }
+    .project-list { display: grid; gap: 16px; }
+    .visual {
+      min-height: 230px; border: 1px solid var(--border); border-radius: 10px;
+      background:
+        repeating-linear-gradient(90deg, color-mix(in oklch, var(--border), transparent 70%) 0 1px, transparent 1px 96px),
+        repeating-linear-gradient(0deg, color-mix(in oklch, var(--border), transparent 78%) 0 1px, transparent 1px 32px),
+        color-mix(in oklch, var(--code), transparent 4%);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 18px; position: relative;
+    }
+    .visual::after {
+      content: "ARCH · 2024"; position: absolute; top: 10px; right: 12px;
+      color: color-mix(in oklch, var(--muted), transparent 30%);
+      font: 10px/1 var(--font-mono); letter-spacing: 0.18em;
+    }
+    .mini-stack { display: grid; align-content: center; gap: 9px; }
+    .node {
+      min-height: 36px; border: 1px solid color-mix(in oklch, var(--accent), var(--border) 65%);
+      border-radius: 7px; background: color-mix(in oklch, var(--accent), transparent 88%);
+      color: var(--fg); display: flex; align-items: center; padding: 0 10px; font: 12px/1 var(--font-mono);
+    }
+    .bullets { margin: 0; padding-left: 18px; color: var(--muted); }
+    .bullets li { margin: 8px 0; }
+    .bullets.compact { margin: 10px 0 12px; padding-left: 16px; font-size: 13px; }
+    .bullets.compact li { margin: 4px 0; }
+    .architecture { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 92px; }
+    .flow { display: grid; gap: 10px; }
+    .flow-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; color: var(--muted); font-size: 14px; }
+    .flow-step b {
+      height: 34px; border-radius: 8px; background: var(--code); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--fg); font-family: var(--font-mono); font-size: 12px;
+    }
+    .matrix { display: grid; gap: 9px; }
+    .matrix-row {
+      display: grid; grid-template-columns: 118px 1fr; gap: 10px; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid color-mix(in oklch, var(--border), transparent 40%);
+    }
+    .matrix-row:last-child { border-bottom: 0; }
+    .matrix-row b { font-size: 13px; }
+    .matrix-row span { color: var(--muted); font-size: 13px; }
+    .timeline { border-left: 1px solid var(--border); margin: 0 0 92px 12px; display: grid; gap: 18px; }
+    .job { position: relative; padding: 2px 0 2px 26px; }
+    .job::before {
+      content: ""; position: absolute; left: -7px; top: 10px;
+      width: 13px; height: 13px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 5px color-mix(in oklch, var(--accent), transparent 86%);
+    }
+    .job .period { color: var(--muted); font: 12px/1.4 var(--font-mono); margin: 7px 0; }
+    .job p { max-width: 78ch; margin: 0; color: var(--muted); }
+    .job.edu::before {
+      background: color-mix(in oklch, var(--muted), transparent 30%);
+      box-shadow: 0 0 0 4px color-mix(in oklch, var(--muted), transparent 90%);
+    }
+    .job.edu h3 { font-size: 17px; color: color-mix(in oklch, var(--fg), var(--muted) 18%); }
+    .job.edu p { font-size: 13px; }
+    .contact {
+      border: 1px solid var(--border); border-radius: 16px;
+      background: linear-gradient(135deg, color-mix(in oklch, var(--surface), transparent 4%), color-mix(in oklch, var(--code), transparent 18%));
+      padding: 34px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; margin-bottom: 56px;
+    }
+    .contact p { margin: 12px 0 0; max-width: 68ch; color: var(--muted); }
+    .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: end; }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 40; transform: translate(-50%, 20px);
+      opacity: 0; pointer-events: none; border: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), transparent 4%);
+      color: var(--fg); padding: 10px 14px; border-radius: 8px;
+      transition: opacity .2s ease, transform .2s ease; font-size: 14px;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+      .btn:hover, .tag:hover, .project:hover { transform: none !important; }
+    }
+    @media (max-width: 1180px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 56px; }
+      .console { max-width: 720px; }
+      .projects { grid-template-columns: 1fr; }
+      .architecture, .capability-grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 980px) {
+      .hero, .projects, .architecture, .contact { grid-template-columns: 1fr; }
+      .hero { padding-top: 46px; }
+      .console { max-width: 680px; }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+      .contact-actions { justify-content: start; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 28px, 1220px); }
+      .navlinks, .nav-actions .download { display: none; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .navlinks.open {
+        position: absolute; display: grid; left: 14px; right: 14px; top: 72px; gap: 0;
+        padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+      }
+      .navlinks.open a { padding: 13px 10px; border-bottom: 1px solid color-mix(in oklch, var(--border), transparent 45%); }
+      .navlinks.open a:last-child { border-bottom: 0; }
+      h1 { font-size: clamp(34px, 8vw, 42px); }
+      h2 { font-size: clamp(24px, 6vw, 30px); }
+      .lead { font-size: 15px; }
+      .status-grid, .capability-grid, .visual { grid-template-columns: 1fr; }
+      .layer { grid-template-columns: 1fr; gap: 8px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 56px; }
+      .metric { padding: 14px 4px 0; }
+      .metric strong { font-size: 28px; }
+      .metric span { font-size: 12px; }
+      .section-head { display: grid; gap: 12px; margin-bottom: 22px; }
+      .section-head p { max-width: none; }
+      .project.featured { min-height: auto; padding: 18px; }
+      .project.featured .badge { top: 14px; right: 14px; }
+      .contact { padding: 22px; }
+    }
+    /* 手机端紧凑布局 — iPhone 14/15 主流尺寸 */
+    @media (max-width: 480px) {
+      .shell { width: min(100% - 20px, 1220px); }
+      .nav { height: 60px; }
+      .brand span:last-child { display: none; }
+      .brand { gap: 8px; }
+      .mark { width: 30px; height: 30px; font-size: 11px; }
+      .hero { padding: 32px 0 24px; min-height: auto; gap: 24px; }
+      .hero-copy { gap: 18px; }
+      .eyebrow { margin-bottom: 12px; font-size: 11px; }
+      h1 { font-size: clamp(28px, 9vw, 36px); line-height: 1.1; }
+      .lead { font-size: 14px; line-height: 1.6; margin-top: 16px; }
+      .hero-actions { gap: 8px; }
+      .hero-actions .btn { flex: 1 1 auto; min-width: 0; padding: 10px 12px; font-size: 14px; }
+      .tag { padding: 6px 9px; font-size: 11px; }
+      .console { border-radius: 12px; max-width: none; }
+      .console-head { height: 44px; padding: 0 12px; font-size: 11px; }
+      .console-body { padding: 16px; gap: 14px; }
+      .status { padding: 12px; }
+      .status span { font-size: 11px; }
+      .status strong { font-size: 14px; }
+      .layer { padding: 10px; }
+      .chip { padding: 4px 6px; font-size: 11px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 48px; }
+      .metric strong { font-size: 24px; }
+      .panel { padding: 18px; }
+      .visual { min-height: 180px; padding: 14px; gap: 10px; }
+      .visual::after { font-size: 9px; top: 8px; right: 10px; }
+      .node { min-height: 32px; font-size: 11px; padding: 0 8px; }
+      .matrix-row { grid-template-columns: 1fr; gap: 4px; padding: 8px 0; }
+      .matrix-row b { font-size: 12px; }
+      .flow-step { grid-template-columns: 28px 1fr; gap: 10px; font-size: 13px; }
+      .flow-step b { height: 28px; font-size: 11px; }
+      .timeline { margin-left: 8px; gap: 14px; margin-bottom: 56px; }
+      .job { padding-left: 20px; }
+      .job::before { width: 10px; height: 10px; left: -5px; }
+      .job p { font-size: 13px; line-height: 1.55; }
+      .contact { padding: 18px; border-radius: 12px; margin-bottom: 32px; }
+      .contact h2 { font-size: 22px; }
+      .contact p { font-size: 13px; }
+      .contact-actions { width: 100%; }
+      .contact-actions .btn { flex: 1 1 auto; }
+      .toast { left: 14px; right: 14px; bottom: 20px; transform: translate(0, 20px); text-align: center; }
+      .toast.show { transform: translate(0, 0); }
+    }
+    /* 超窄屏兜底 — 360px 老旧 Android */
+    @media (max-width: 360px) {
+      .hero-actions .btn { font-size: 13px; padding: 9px 10px; }
+      .metric strong { font-size: 22px; }
+      .stack-map .chip { font-size: 10px; }
+    }
+    /* 横屏 / iPad 增强 */
+    @media (min-width: 481px) and (max-width: 980px) {
+      .hero { padding: 56px 0 36px; }
+      .metrics { grid-template-columns: repeat(3, 1fr); }
+      .visual { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="mark">WK</span>
+        <span>吴康康 / Android Architect</span>
+      </a>
+      <nav class="navlinks" id="navlinks" aria-label="页面导航">
+        <a href="#capability">能力</a>
+        <a href="#projects">项目</a>
+        <a href="#architecture">架构</a>
+        <a href="#experience">经历</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn menu-btn" id="menuBtn" aria-label="展开导航" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div>
+          <div class="eyebrow">Android architecture / IoT / offline-first</div>
+          <h1 id="hero-title">吴康康 Android 架构师 / 跨端技术专家</h1>
+          <p class="lead">8 年 Android 开发经验，主导 34 模块大型项目组件化架构，自研 Gradle 工程化工具链，长期负责智慧巡护、IoT 设备接入、离线同步、无人机地面站和小程序跨端交付。</p>
+        </div>
+        <p class="lead">让模块边界清晰，让构建发布可靠，让弱网和离线场景不丢数据。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">查看代表项目</a>
+          <a class="btn" href="#architecture">查看架构能力</a>
+          <button class="btn" data-copy="1281573890@qq.com">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>
+            复制邮箱
+          </button>
+        </div>
+        <div class="tag-row" aria-label="技术栈">
+          <span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Gradle Plugin</span><span class="tag">ARouter</span><span class="tag">Room</span><span class="tag">DJI MSDK</span><span class="tag">Agora RTC</span><span class="tag">高德地图</span><span class="tag">微信小程序</span>
+        </div>
+      </div>
+      <aside class="console" aria-label="工程能力控制台">
+        <div class="console-head">
+          <div class="lights"><span class="light"></span><span class="light"></span><span class="light"></span></div>
+          <span>capability console</span>
+        </div>
+        <div class="console-body">
+          <div class="status-grid">
+            <div class="status"><span>当前定位</span><strong>Android 架构师</strong></div>
+            <div class="status"><span>核心系统</span><strong>智慧巡护平台</strong></div>
+            <div class="status"><span>工程规模</span><strong>34 modules</strong></div>
+            <div class="status"><span>团队规模</span><strong>8 developers</strong></div>
+            <div class="status"><span>Device Layer</span><strong>DJI / Agora / Sensors</strong></div>
+            <div class="status"><span>Reliability</span><strong>Offline-first / APM</strong></div>
+          </div>
+          <div class="stack-map">
+            <div class="layer"><b>Business</b><div><span class="chip">Track</span><span class="chip">Report</span><span class="chip">Task</span><span class="chip">Approval</span><span class="chip">Message</span></div></div>
+            <div class="layer"><b>IoT</b><div><span class="chip">Hikvision</span><span class="chip">DJI</span><span class="chip">Infrared</span><span class="chip">Sensors</span><span class="chip">Dahua</span></div></div>
+            <div class="layer"><b>Foundation</b><div><span class="chip">Auth</span><span class="chip">Document</span><span class="chip">Network</span><span class="chip">Router</span><span class="chip">Image</span></div></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+    <div class="shell metrics" aria-label="核心指标">
+      <div class="metric"><strong>34</strong><span>Android 模块组件化治理</span></div>
+      <div class="metric"><strong>8</strong><span>人团队并行开发协作</span></div>
+      <div class="metric"><strong>60+</strong><span>三方依赖统一治理</span></div>
+      <div class="metric"><strong>9</strong><span>微信小程序子包治理</span></div>
+      <div class="metric"><strong>5+</strong><span>类 IoT 设备集成</span></div>
+      <div class="metric"><strong>1700+</strong><span>行 GPS 定位管理器</span></div>
+    </div>
+    <section class="shell" id="capability">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Capability matrix</div>
+          <h2>复杂 Android 工程里的四条能力主线</h2>
+        </div>
+        <p>把技术栈转换成可面试追问的工程能力：边界治理、构建发布、设备接入、稳定性与性能。</p>
+      </div>
+      <div class="capability-grid">
+        <article class="panel">
+          <div class="panel-head"><h3>Android 架构治理</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></span></div>
+          <p>组件化架构、ARouter 路由治理、Service 接口解耦、开发态 / 集成态双模式切换，多层级 BaseActivity 体系，为大型项目建立可维护的工程边界。</p>
+          <div class="tag-row"><span class="tag">34 modules</span><span class="tag">ARouter</span><span class="tag">Service Interface</span><span class="tag">ViewBinding</span><span class="tag">Maven AAR</span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>Gradle 工程化</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3v6"/><path d="M18 15v6"/><path d="M6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M9 12h6"/></svg></span></div>
+          <p>自研 smart-upload.gradle、dependency-checker.gradle、versions.gradle，支持拓扑排序发布、循环依赖检测、依赖预检和私有 Maven 发布。</p>
+          <div class="tag-row"><span class="tag">Topological Sort</span><span class="tag">Cycle Check</span><span class="tag">Dependency Preflight</span><span class="tag">AGP 8.13.2</span><span class="tag">Aliyun Maven</span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>IoT 与地图复杂场景</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M5 12a7 7 0 0 1 14 0"/><path d="M8 12a4 4 0 0 1 8 0"/><path d="M12 12h.01"/></svg></span></div>
+          <p>集成海康视频、DJI 无人机、Agora RTC、红外相机、生态传感器、萤石、大华、高德地图、HERE SDK、离线瓦片和 KML 数据。</p>
+          <div class="tag-row"><span class="tag">DJI MSDK</span><span class="tag">HatomPlayerCore</span><span class="tag">Agora RTC</span><span class="tag">AMap</span><span class="tag">HERE SDK</span><span class="tag">KML</span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>稳定性与性能</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-5"/></svg></span></div>
+          <p>离线同步、弱网容灾、Native 签名验证、反调试、BoostMultiDex、R8、Sophix、EMAS APM、Bugly、JPush 厂商通道等体系化能力。</p>
+          <div class="tag-row"><span class="tag">Offline-first</span><span class="tag">Native Security</span><span class="tag">R8</span><span class="tag">BoostMultiDex</span><span class="tag">APM</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="shell" id="projects">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Project library</div>
+          <h2>代表项目</h2>
+        </div>
+        <p>真实复杂场景中的架构、设备、离线和工程化实践，供技术面试官快速定位追问点。</p>
+      </div>
+      <div class="projects">
+        <article class="project featured">
+          <span class="badge">Flagship</span>
+          <div>
+            <h3>智慧巡护平台 LKSPatrol</h3>
+            <div class="project-meta">Android 架构师 & 技术负责人 · 2021.03 至今</div>
+            <p>面向自然保护区的智慧巡护管理平台，覆盖野生动植物监测、IoT 设备管控、巡护轨迹记录、事件上报、审批、消息和统计，支持极端环境下的离线作业与实时同步。</p>
+          </div>
+          <div class="visual" aria-label="智慧巡护平台架构示意">
+            <div class="mini-stack">
+              <div class="node">轨迹 / 报告 / 任务</div>
+              <div class="node">审批 / 消息 / 统计</div>
+              <div class="node">ARouter + Service Interface</div>
+            </div>
+            <div class="mini-stack">
+              <div class="node">Hikvision / Dahua</div>
+              <div class="node">DJI / Infrared / Sensors</div>
+              <div class="node">Room / Network / Auth</div>
+            </div>
+          </div>
+          <div>
+            <ul class="bullets">
+              <li>34 模块组件化架构，业务域、IoT 域、基础域分层治理。</li>
+              <li>自研 Gradle 发布工具链，支持拓扑排序、循环依赖检测和依赖预检。</li>
+              <li>离线优先同步框架，在弱网和无网环境下保障巡护数据不丢失。</li>
+              <li>集成海康、DJI、Agora、红外相机、生态传感器等设备能力。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">Room</span><span class="tag">高德地图</span><span class="tag">EMAS APM</span></div>
+          </div>
+        </article>
+        <div class="project-list">
+          <article class="project">
+            <h3>智慧生态小程序</h3>
+            <div class="project-meta">架构设计 & 核心开发 · 2022.06 至今</div>
+            <p>9 个子包 · 32 个核心页面，主包仅保留 5 个 Tab 关键页。</p>
+            <ul class="bullets compact">
+              <li>三层请求架构 + 10 并发队列、网络预检、Token 自动注入。</li>
+              <li>自研动态分享卡片组件，多层 Canvas 合成 + 失败重试导出。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">TDesign Mini</span><span class="tag">Agora Miniapp SDK</span><span class="tag">Canvas Painter</span><span class="tag">ECharts</span><span class="tag">F6 Graph</span></div>
+          </article>
+          <article class="project">
+            <h3>无人机地面站 LKSDrone</h3>
+            <div class="project-meta">核心开发 · 2021.09 - 2022.03</div>
+            <p>基于 DJI Mobile SDK v4.15，支持航线规划、实时图传、RTMP 直播、热成像、喊话器和飞行数据监控。</p>
+            <ul class="bullets compact">
+              <li>处理 20 个 DJI 核心 SO 库保护与 7 组 NDK 库冲突。</li>
+              <li>飞行数据离线缓存，网络恢复后批量上传。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">DJI MSDK</span><span class="tag">FlightController</span><span class="tag">VideoFeeder</span><span class="tag">HERE SDK</span></div>
+          </article>
+          <article class="project">
+            <h3>销售宝 3.0</h3>
+            <div class="project-meta">高级 Android 工程师 · 2020.01 - 2021.02</div>
+            <p>野外销售和服务管理 App，覆盖客户、项目、售后、施工现场设备、红外相机和监控设备场景。</p>
+            <ul class="bullets compact">
+              <li>BaseBindingActivity 统一基类 + 双 Room 数据库。</li>
+              <li>OfflineUploadManager 支持断网补传与冲突合并。</li>
+              <li>KML 导入导出、离线瓦片缓存与设备聚类渲染。</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Room</span><span class="tag">Sophix</span><span class="tag">GIS</span><span class="tag">BoostMultiDex</span><span class="tag">ExoPlayer</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="shell" id="architecture">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Engineering board</div>
+          <h2>架构与工程化看板</h2>
+        </div>
+        <p>从模块边界到构建发布，从离线同步到设备接入，展示能继续深入面试的技术细节。</p>
+      </div>
+      <div class="architecture">
+        <article class="panel">
+          <div class="panel-head"><h3>组件化架构</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18"/><path d="M3 12h18"/><path d="M3 17h18"/></svg></span></div>
+          <div class="matrix">
+            <div class="matrix-row"><b>业务域</b><span>轨迹 / 报告 / 签到 / 消息 / 审批 / 任务 / 统计</span></div>
+            <div class="matrix-row"><b>IoT 域</b><span>海康视频 / DJI 无人机 / Agora / 红外 / 萤石 / 大华 / 传感器</span></div>
+            <div class="matrix-row"><b>基础域</b><span>认证 / 用户信息 / 设置 / 文档 / 图片选择 / 网络 / 路由</span></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>Gradle 工具链</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8"/><path d="M6 12h6a4 4 0 0 1 4-4"/><path d="M6 12h6a4 4 0 0 0 4 4"/></svg></span></div>
+          <div class="flow">
+            <div class="flow-step"><b>01</b><span>versions.gradle 统一依赖版本</span></div>
+            <div class="flow-step"><b>02</b><span>dependency-checker.gradle 执行 HTTP HEAD 依赖预检</span></div>
+            <div class="flow-step"><b>03</b><span>smart-upload.gradle 执行拓扑排序与循环依赖检测</span></div>
+            <div class="flow-step"><b>04</b><span>Upload.gradle 发布 Aliyun Maven</span></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>离线同步流程</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span></div>
+          <div class="flow">
+            <div class="flow-step"><b>01</b><span>业务事件产生</span></div>
+            <div class="flow-step"><b>02</b><span>Room 本地持久化并注册 Uploader</span></div>
+            <div class="flow-step"><b>03</b><span>监听网络恢复后批量上传</span></div>
+            <div class="flow-step"><b>04</b><span>成功后删除本地记录并刷新 UI 状态</span></div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>IoT 接入矩阵</h3><span class="panel-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><path d="M8 6v12"/><path d="M16 6v12"/></svg></span></div>
+          <div class="matrix">
+            <div class="matrix-row"><b>海康视频</b><span>HatomPlayerCore / PTZ / 3D 变焦</span></div>
+            <div class="matrix-row"><b>DJI</b><span>MSDK / FlightHub 2 / 飞控状态 / 图传</span></div>
+            <div class="matrix-row"><b>Agora RTC</b><span>无人机画面低延迟回传 / 小程序直播</span></div>
+            <div class="matrix-row"><b>传感设备</b><span>气象站 / 水质站 / 微空气站 / 红外相机</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="shell" id="experience">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Experience</div>
+          <h2>工作经历</h2>
+        </div>
+        <p>从业务开发到大型 Android 工程架构治理，经历按技术职责递进组织。</p>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <h3>河南明图计算机科技有限公司</h3>
+          <div class="period">Android 架构师 · 2021.03 至今</div>
+          <p>主导智慧巡护平台 Android 端架构设计、34 模块组件化治理、Gradle 工具链建设，负责 Android + 小程序双端业务和 IoT 设备集成。</p>
+        </article>
+        <article class="job">
+          <h3>河南联众力安云计算科技有限公司</h3>
+          <div class="period">高级 Android 工程师 · 2020.01 - 2021.02</div>
+          <p>负责销售宝 3.0 工程底座、Room 离线数据库、Sophix 热修复、GIS 地图、Native 签名验证、视频压缩和照片水印能力。</p>
+        </article>
+        <article class="job">
+          <h3>郑州点点通科技有限公司</h3>
+          <div class="period">Android 工程师 · 2019.12 - 2020.01</div>
+          <p>负责汇客多商户管理 App 核心功能，包括会员管理、营销活动、扫码收款、语音播报和财务报表可视化。</p>
+        </article>
+        <article class="job">
+          <h3>河南汇客多科技有限公司</h3>
+          <div class="period">Android 工程师 · 2017.07 - 2019.12</div>
+          <p>参与 Android 电商类应用从零到交付，负责核心业务模块开发与性能优化。</p>
+        </article>
+        <article class="job edu">
+          <h3>郑州大学 · 计算机科学与技术</h3>
+          <div class="period">本科 · 2011.09 - 2015.06</div>
+          <p>计算机科学与技术专业，系统课程覆盖操作系统、计算机网络、数据结构与算法、软件工程。</p>
+        </article>
+      </div>
+    </section>
+    <section class="shell contact" id="contact">
+      <div>
+        <div class="section-kicker">Next step</div>
+        <h2>期待和你聊聊复杂 Android 工程、IoT 设备接入、离线同步和架构治理。</h2>
+        <p>邮箱：1281573890@qq.com · 求职方向：Android 架构师 / 技术负责人 · 期望薪资：面议</p>
+      </div>
+      <div class="contact-actions">
+        <button class="btn primary" data-copy="1281573890@qq.com">复制邮箱</button>
+        <a class="btn" href="#projects">查看代表项目</a>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">邮箱已复制</div>
+  <script>
+    const navlinks = document.getElementById('navlinks');
+    const menuBtn = document.getElementById('menuBtn');
+    const toast = document.getElementById('toast');
+    const anchors = Array.from(document.querySelectorAll('.navlinks a'));
+    const sections = anchors.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navlinks.addEventListener('click', (event) => {
+      if (event.target.tagName === 'A') {
+        navlinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const text = button.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(text);
+          toast.textContent = '邮箱已复制：' + text;
+        } catch (error) {
+          toast.textContent = '邮箱：' + text;
+        }
+        toast.classList.add('show');
+        window.setTimeout(() => toast.classList.remove('show'), 1800);
+      });
+    });
+    document.querySelectorAll('[data-resume]').forEach((button) => {
+      // Resume CTA removed by request; keeping selector as a no-op
+      // so adding the button back later wires up automatically.
+      button.addEventListener('click', (event) => {
+        const href = button.getAttribute('href');
+        if (!href || href.endsWith('.pdf')) {
+          fetch(href, { method: 'HEAD' }).then((res) => {
+            if (!res.ok) {
+              event.preventDefault();
+              toast.textContent = 'PDF 简历尚未挂载，请联系候选人邮箱获取最新版本';
+              toast.classList.add('show');
+              window.setTimeout(() => toast.classList.remove('show'), 2400);
+            }
+          }).catch(() => {});
+        }
+      });
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        anchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 });
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
